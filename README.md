@@ -1,5 +1,18 @@
 # Extensible RAG Pipeline for Network/IT Troubleshooting
 
+[![tests](https://github.com/ai-bryguy101/RAG-pipeline/actions/workflows/tests.yml/badge.svg)](https://github.com/ai-bryguy101/RAG-pipeline/actions/workflows/tests.yml)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+```mermaid
+flowchart LR
+  A["Runbooks<br/>JSONL / CSV / TXT"] --> B["Loader + chunker<br/>keeps source metadata"]
+  B --> C["TF-IDF index"]
+  Q["Question"] --> D["Cosine-similarity retrieval<br/>top-k chunks"]
+  C --> D
+  D --> E["Answer + cited sources"]
+```
+
 This repository provides a starter Retrieval-Augmented Generation (RAG) pipeline focused on network and IT troubleshooting.
 
 ## What you get
@@ -21,6 +34,8 @@ This repository provides a starter Retrieval-Augmented Generation (RAG) pipeline
 .
 ├── data/
 │   └── network_it_troubleshooting.jsonl
+├── docs/
+│   └── rag-architecture.jsx   # React diagram of the target architecture
 ├── src/
 │   └── rag_pipeline/
 │       ├── __init__.py
@@ -33,6 +48,7 @@ This repository provides a starter Retrieval-Augmented Generation (RAG) pipeline
 ├── tests/
 │   └── test_pipeline.py
 ├── requirements.txt
+├── LICENSE
 └── README.md
 ```
 
@@ -113,3 +129,9 @@ No code changes are required unless you want to customize chunking/retrieval/gen
 - Add LLM provider for more natural responses
 - Add evaluation harness (retrieval precision / answer faithfulness)
 
+
+---
+
+## License
+
+MIT. See `LICENSE`.
